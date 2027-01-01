@@ -1,26 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 90" width="1200" height="90" role="img" aria-label="BATTERYPULSE v2.0 · WINDOWS 10/11 BATTERY GUARD">
-  <defs>
-    <linearGradient id="fg" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#22C55E" stop-opacity="0.9"/>
-      <stop offset="50%" stop-color="#4ADE80" stop-opacity="0.9"/>
-      <stop offset="100%" stop-color="#22C55E" stop-opacity="0.9"/>
-    </linearGradient>
-    <clipPath id="fc"><rect width="1200" height="90" rx="14"/></clipPath>
-  </defs>
-  <g clip-path="url(#fc)">
-    <rect width="1200" height="90" fill="#060D09"/>
-    <path d="M0,50 Q150,20 300,50 T600,50 T900,50 T1200,50 L1200,90 L0,90 Z" fill="url(#fg)" opacity="0.22">
-      <animate attributeName="d" dur="7s" repeatCount="indefinite"
-        values="M0,50 Q150,20 300,50 T600,50 T900,50 T1200,50 L1200,90 L0,90 Z;
-                M0,50 Q150,80 300,50 T600,50 T900,50 T1200,50 L1200,90 L0,90 Z;
-                M0,50 Q150,20 300,50 T600,50 T900,50 T1200,50 L1200,90 L0,90 Z"/>
-    </path>
-    <path d="M0,58 Q180,82 360,58 T720,58 T1080,58 T1200,58 L1200,90 L0,90 Z" fill="url(#fg)" opacity="0.34">
-      <animate attributeName="d" dur="9s" repeatCount="indefinite"
-        values="M0,58 Q180,82 360,58 T720,58 T1080,58 T1200,58 L1200,90 L0,90 Z;
-                M0,58 Q180,32 360,58 T720,58 T1080,58 T1200,58 L1200,90 L0,90 Z;
-                M0,58 Q180,82 360,58 T720,58 T1080,58 T1200,58 L1200,90 L0,90 Z"/>
-    </path>
-    <text x="600" y="38" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="13" font-weight="600" letter-spacing="2" fill="#E2E8F0">BATTERYPULSE v2.0 · WINDOWS 10/11 BATTERY GUARD</text>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 72" width="1200" height="72" role="img" aria-label="BatteryPulse ECG Footer">
+  <rect width="1200" height="72" rx="14" fill="#06120B" stroke="rgba(34,197,94,0.4)"/>
+  <polyline points="0,44 260,44 290,20 315,62 340,12 365,52 388,44 812,44 838,20 862,62 886,14 912,50 936,44 1200,44"
+            fill="none" stroke="#22C55E" stroke-width="2.5" opacity="0.65"/>
+  <circle r="5" fill="#4ADE80"><animateMotion dur="3.6s" repeatCount="indefinite" path="M0,44 L260,44 L290,20 L315,62 L340,12 L365,52 L388,44 L812,44 L838,20 L862,62 L886,14 L912,50 L936,44 L1200,44"/></circle>
+  <rect x="410" y="18" width="380" height="36" rx="18" fill="#06120B" stroke="#22C55E"/>
+  <text x="600" y="40.5" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" letter-spacing="1.8" fill="#DCFCE7">BATTERYPULSE v3.0 · ZERO-DEPENDENCY</text>
 </svg>
