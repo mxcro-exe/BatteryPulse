@@ -245,7 +245,9 @@ try {
     Write-Host "`n[11] End-to-End Dry-Run Cycle & Telemetry" -ForegroundColor Yellow
     $cyc = Invoke-MonitorCycle -Paths $tp -Config $cfg -DryRun
     Assert-True -Name "Invoke-MonitorCycle returns Snapshot + Decision + Insights" -Condition ($null -ne $cyc.Snapshot -and $null -ne $cyc.Decision -and $null -ne $cyc.Insights)
-    Assert-True -Name "Monitor cycle recorded battery telemetry sample" -Condition (Test-Path $tp.TelemetryPath)
+    # Cloud CI runners have no battery, so test Record-BatterySample directly with a synthetic snapshot
+    $recOk = Record-BatterySample -Paths $tp -Snapshot ([PSCustomObject]@{ HasBattery = $true; Percent = 62; Charging = $true }) -MinIntervalSeconds 0
+    Assert-True -Name "Record-BatterySample writes telemetry for battery snapshot" -Condition ($recOk -and (Test-Path $tp.TelemetryPath))
     $tNow = Get-Date
     @(
         ([PSCustomObject]@{ ts = $tNow.AddMinutes(-20).ToUniversalTime().ToString("o"); pct = 40; chg = $true } | ConvertTo-Json -Compress),
