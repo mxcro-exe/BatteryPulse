@@ -10,6 +10,9 @@
 ![Dependencies](https://img.shields.io/badge/External_Deps-ZERO-30D158?style=for-the-badge)
 ![Version](https://img.shields.io/badge/Version-3.0.0-4ADE80?style=for-the-badge)
 
+[![Author](https://img.shields.io/badge/BUILT_BY-mxcro--exe-0F172A?style=for-the-badge&logo=github)](https://github.com/mxcro-exe)
+[![License](https://img.shields.io/badge/LICENSE-PROPRIETARY_%C2%A9_mxcro-EF4444?style=for-the-badge)](./LICENSE)
+
 </div>
 
 ---
@@ -99,7 +102,16 @@ Copy `config/config.example.json` to **`config/config.local.json`** (gitignored 
 
 - **`src/`** — `Core.ps1`, `BatteryIntel.ps1`, `AudioControl.ps1`, `Notifiers.ps1`, `WhatsApp.ps1`, `MonitorEngine.ps1`, `Dashboard.ps1`
 - **Tests:** Run `powershell -ExecutionPolicy Bypass -File tests/run_tests.ps1`
-- **Bundle:** [`Battery_WhatsApp_Alert.zip` (1.02 MB)](./Battery_WhatsApp_Alert.zip) right inside repo root · MIT License · GitHub Actions CI (`windows-latest`).
+- **Bundle:** [`Battery_WhatsApp_Alert.zip` (1.02 MB)](./Battery_WhatsApp_Alert.zip) right inside repo root · **© mxcro (All Rights Reserved)** · GitHub Actions CI (`windows-latest`).
+
+---
+
+## License & Author
+
+**Built & Maintained by [mxcro (`mxcro-exe`)](https://github.com/mxcro-exe)**  
+**Copyright © 2026–2027 mxcro (mxcro-exe). All Rights Reserved.**
+
+This project (*BatteryPulse v3.0 — Zero-Dependency Windows Battery Guard*) is distributed under a **Proprietary Software License — All Rights Reserved**. See [`LICENSE`](./LICENSE) for full terms, third-party exclusions, and authorization contact details.
 
 <div align="center">
 <br/>
