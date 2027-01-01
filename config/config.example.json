@@ -1,0 +1,86 @@
+{
+  "schema_version": 3,
+  "profile_name": "Balanced",
+  "alert_phones": ["910000000001", "910000000002"],
+  "call_phone": "910000000001",
+  "reply_contact_names": ["Primary Contact", "Your Name (You)"],
+  "call_contact_name": "Primary Contact",
+  "thresholds": {
+    "low": 25,
+    "high": 78,
+    "critical": 12,
+    "hysteresis": 3
+  },
+  "timing": {
+    "poll_seconds": 30,
+    "reply_timeout_seconds": 300,
+    "call_hold_seconds": 35,
+    "retry_max_attempts": 3,
+    "retry_backoff_seconds": 20,
+    "whatsapp_button_wait_seconds": 20,
+    "cooldown_minutes": 10
+  },
+  "call_safety": {
+    "enable_voice_call": true,
+    "mute_mic_before_call": true,
+    "mute_both_audio_roles": true,
+    "attempt_hangup_before_unmute": true,
+    "keep_mic_muted_if_hangup_fails": true
+  },
+  "smart_rules": {
+    "respect_fullscreen_apps": true,
+    "auto_reload_external_config": true,
+    "block_live_send_on_placeholders": true
+  },
+  "quiet_hours": {
+    "enabled": false,
+    "start": "23:30",
+    "end": "06:30",
+    "suppress_voice_call": true,
+    "suppress_non_critical_alerts": false
+  },
+  "channels": {
+    "whatsapp_enabled": true,
+    "discord_webhook_url": "",
+    "telegram_bot_token": "",
+    "telegram_chat_id": "",
+    "custom_webhook_url": ""
+  },
+  "reply_keywords": [
+    "m",
+    "mm",
+    "ok",
+    "okay",
+    "k",
+    "kk",
+    "done",
+    "seri",
+    "sari",
+    "plugged",
+    "unplugged",
+    "aama"
+  ],
+  "notifications": {
+    "desktop_fallback_enabled": true,
+    "sound_enabled": true
+  },
+  "telemetry": {
+    "enabled": true,
+    "max_samples": 288
+  },
+  "logging": {
+    "max_log_bytes": 2097152,
+    "max_log_backups": 3
+  },
+  "ui": {
+    "theme": "System",
+    "reduced_motion": false,
+    "minimize_to_tray": true,
+    "start_with_monitor": false
+  },
+  "templates": {
+    "low": "🔴 BATTERY LOW\n━━━━━━━━━━━━━━━━━━\n🪫 Charge  :  {pct}% ({eta})\n📉 Limit   :  {threshold}% or below\n⚡ Action  :  Plug in the charger\n━━━━━━━━━━━━━━━━━━\n🤖 BatteryPulse ON (≤{low}% | >{high}%)",
+    "high": "🟢 BATTERY ALERT\n━━━━━━━━━━━━━━━━━━\n🔋 Charge  :  {pct}% ({eta})\n📈 Limit   :  Above {threshold}%\n🔌 Action  :  Unplug the charger\n━━━━━━━━━━━━━━━━━━\n🤖 BatteryPulse ON (≤{low}% | >{high}%)",
+    "critical": "🚨 BATTERY CRITICAL\n━━━━━━━━━━━━━━━━━━\n🪫 Charge  :  {pct}% ({eta})\n⚠️ Limit   :  {threshold}% or below\n⚡ Action  :  Plug in IMMEDIATELY\n━━━━━━━━━━━━━━━━━━\n🤖 Device: {device} | {time}"
+  }
+}

@@ -1,0 +1,24 @@
+# Local sensitive configuration (personal phone numbers, webhook URLs, bot tokens)
+config/config.local.json
+config/config.json
+config/secrets*.json
+*.env
+
+# Runtime logs, state, telemetry & exports
+battery_monitor.log
+battery_monitor.log.*
+battery_state.json
+battery_state.json.tmp*
+battery_events.jsonl
+battery_telemetry.jsonl
+battery_report*.xml
+battery_history*.csv
+diagnostics_*.zip
+diagnostics_*.txt
+
+# Local temporary captures & OS files
+tmp/
+.tmp/
+Thumbs.db
+Desktop.ini
+*.bak

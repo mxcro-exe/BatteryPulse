@@ -1,0 +1,37 @@
+name: Bug report
+description: Report a bug, UI glitch, or reliability issue in BatteryPulse
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please run **Export Diagnostics** in the Dashboard (or `.\battery_alert.ps1 -Doctor`) and verify no personal phone numbers or tokens are included before posting.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: Clear description of the bug.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open Dashboard
+        2. Click '...'
+        3. See error
+    validations:
+      required: true
+  - type: input
+    id: windows-version
+    attributes:
+      label: Windows & PowerShell version
+      placeholder: Windows 11 24H2 / PowerShell 5.1
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Sanitized diagnostics / logs
+      render: text

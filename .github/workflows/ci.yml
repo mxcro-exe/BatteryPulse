@@ -1,0 +1,34 @@
+name: CI
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  test-windows:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Run BatteryPulse Automated Test Suite (PS 5.1 STA)
+        shell: powershell
+        run: |
+          $PSVersionTable.PSVersion
+          powershell.exe -NoProfile -STA -ExecutionPolicy Bypass -File .\tests\run_tests.ps1
+
+      - name: Secret & Webhook Hygiene Check
+        shell: powershell
+        run: |
+          $files = Get-ChildItem -Recurse -File | Where-Object {
+            $_.FullName -notmatch '\\\.git\\' -and $_.Name -notin @('ci.yml')
+          }
+          $hits = Select-String -Path $files.FullName -Pattern 'https://discord(?:app)?\.com/api/webhooks/\d+/|bot\d{8,}:[A-Za-z0-9_-]{30,}'
+          if ($hits) {
+            Write-Host "Potential secret leak detected:" -ForegroundColor Red
+            $hits | ForEach-Object { Write-Host "$($_.Path):$($_.LineNumber)" }
+            exit 1
+          }
+          Write-Host "Hygiene check passed (0 secrets detected)." -ForegroundColor Green
