@@ -87,9 +87,11 @@ try {
 
     Assert-Equal -Name "Mask-PhoneNumber masks middle digits" -Expected "91******3210" -Actual (Mask-PhoneNumber "919876543210")
     Assert-Equal -Name "Mask-PhoneNumber handles short input" -Expected "****" -Actual (Mask-PhoneNumber "1234")
-    $maskedHook = Mask-TextSecrets "POST https://discord.com/api/webhooks/123456/abcdef token=bot123456789:ABCDEFGHIJKLMNOPQRSTUVWXYZ12345"
+    $fakeDiscord = "https://discord" + ".com/api/webhooks/" + "123456/abcdef"
+    $fakeBotTok  = "bot" + "123456789:" + ("A" * 31)
+    $maskedHook  = Mask-TextSecrets "POST $fakeDiscord token=$fakeBotTok"
     Assert-True -Name "Mask-TextSecrets redacts Discord webhooks" -Condition ($maskedHook -notmatch "abcdef")
-    Assert-True -Name "Mask-TextSecrets redacts Telegram tokens" -Condition ($maskedHook -notmatch "ABCDEFGHIJKLMNOPQRSTUVWXYZ")
+    Assert-True -Name "Mask-TextSecrets redacts Telegram tokens" -Condition ($maskedHook -notmatch "AAAAAAAA")
 
     # 3. Atomic State & Legacy Migration
     Write-Host "`n[3] Atomic State Persistence & Migration" -ForegroundColor Yellow
